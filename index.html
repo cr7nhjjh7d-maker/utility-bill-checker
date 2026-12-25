@@ -622,6 +622,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
   .item-sub { font-size: 11.6px; }
 }
 
+/* ── 참고용 추정 경고 1줄 — 결과 숫자 바로 위 (2026-12-26) ── */
+.refwarn { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--ink);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1050,6 +1057,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
       <div class="hero-total" id="preview">
         <p class="ht-label" data-i18n="diag.previewLabel"></p>
+        <p class="refwarn" data-i18n="res.refWarn"></p>
         <div class="prev-grid three">
           <div class="prev-box" id="prevOverallBox">
             <span data-i18n="diag.prevOverallLabel"></span>
@@ -1330,6 +1338,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
         <section class="sumcard" id="summaryCard">
           <h3 class="h3" data-i18n="res.itemsTitle"></h3>
+          <p class="refwarn" data-i18n="res.refWarn"></p>
           <div class="items" id="sumRows"></div>
           <p class="hint" data-i18n="res.itemsNote"></p>
         </section>
@@ -1426,6 +1435,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
       <section class="sumcard" id="simCard">
         <h3 class="h3" data-i18n="save.resTitle"></h3>
+        <p class="refwarn" data-i18n="res.refWarn"></p>
         <div class="rows" id="saveRows"></div>
         <button type="button" class="btn ghost wide" id="btnCopySave"><span aria-hidden="true">📋</span><span data-i18n="save.copy"></span></button>
         <p class="hint" data-i18n="save.note"></p>
@@ -1690,6 +1700,7 @@ I18N.ko = {
     "kicker": "RESULT · CHECK SUMMARY",
     "h1": "항목별 진단과 먼저 볼 것",
     "itemsTitle": "항목별 진단",
+    "refWarn": "⚠️ 참고용 추정입니다. 실제 요금·청구액과 다를 수 있으니 문의 전 공식 안내에서 꼭 확인하세요.",
     "itemsNote": "‘기준’은 유사 조건(면적·인원·계절·유형)의 추정 사용량을 100%로 본 값이에요. 청구액은 현재 요금표로 계산한 참고 금액이에요.",
     "rowActual": "이번 금액",
     "rowBase": "기준 금액",
@@ -2140,6 +2151,7 @@ I18N.en = {
     "kicker": "RESULT · CHECK SUMMARY",
     "h1": "Item-by-item diagnosis and what to check first",
     "itemsTitle": "Item-by-item diagnosis",
+    "refWarn": "⚠️ Estimate only. Actual bills may differ — check the official notice before you inquire.",
     "itemsNote": "The benchmark is the estimated usage for similar homes (area, people, season, type) set at 100%. Bills are reference amounts computed with the current rate tables.",
     "rowActual": "This month",
     "rowBase": "Benchmark",
@@ -2590,6 +2602,7 @@ I18N.ja = {
     "kicker": "結果 · 診断サマリー",
     "h1": "項目別の診断と先に見るべきこと",
     "itemsTitle": "項目別の診断",
+    "refWarn": "⚠️ 参考用の試算です。実際の請求額と異なるため、お問い合わせ前に公式案内をご確認ください。",
     "itemsNote": "「基準」は類似条件（面積・人数・季節・タイプ）の推定使用量を100%とした値です。請求額は現行料金表で計算した参考額です。",
     "rowActual": "今回の金額",
     "rowBase": "基準金額",
@@ -3040,6 +3053,7 @@ I18N.zh = {
     "kicker": "结果 · 诊断摘要",
     "h1": "逐项诊断与优先查看项",
     "itemsTitle": "逐项诊断",
+    "refWarn": "⚠️ 仅供参考估算。实际账单金额可能不同，咨询前请以官方说明为准。",
     "itemsNote": "“基准”是把相似条件（面积·人数·季节·类型）的估算使用量设为100%的值。账单金额是按现行资费表计算的参考金额。",
     "rowActual": "本次金额",
     "rowBase": "基准金额",
@@ -6819,6 +6833,69 @@ window.PU_CFG={"app": "ubc", "asOf": "2026-12-24", "sepia": true, "hide": [], "c
         en: ['saving', 'checklist', 'reference', 'electricity 320', 'maintenance fee 120000', 'reset all'],
         ja: ['節約', 'チェックリスト', '基準', '電気 320', '管理費 120000', '全リセット'],
         zh: ['节省', '清单', '基准', '用电 320', '物业费 120000', '全部重置']
+      }
+    },
+    'insurance-hike-guard': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['전환보험료', '오세대보험료', '5세대보험료', '5세대', 'switchpremium', '5thpremium', '転換保険料', '转换保费'], sel: '#f_switch_prem' },
+        { w: ['자동차보험료', '자동차보험', '차보험료', '연보험료', 'carpremium', 'carinsurance', '自動車保険料', '车险保费'], sel: '#f_a_prem' },
+        { w: ['월보험료', '실손보험료', '보험료', 'premium', 'monthlypremium', '保険料', '保费'], sel: '#f_prem' },
+        { w: ['비급여', '비급여청구', '비급여보험금', 'noncovered', 'noncoveredclaim', '非給付', '自费', '非医保'], sel: '#f_noncov' },
+        { w: ['주행거리', '연간주행거리', '마일리지', 'mileage', '走行距離', '行驶距离'], sel: '#f_a_km' }
+      ],
+      syn: [
+        { w: ['실손', '실손진단', '진단', 'diag', 'health', '診断', '医疗险', '实损'], sel: '.tab[data-tab="diag"]' },
+        { w: ['자동차', '자동차보험', '차보험', 'auto', 'car', '自動車', '车险'], sel: '.tab[data-tab="auto"]' },
+        { w: ['체크', '체크리스트', '대응', 'check', 'checklist', 'チェック', '清单', '检查'], sel: '.tab[data-tab="check"]' },
+        { w: ['기준', '안내', '공식', 'guide', 'reference', '基準', '指南', '标准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['자동차', '체크리스트', '기준', '월보험료 40000', '비급여 120만', '전체 초기화'],
+        en: ['car insurance', 'checklist', 'reference', 'premium 40000', 'non-covered 1.2 million', 'reset all'],
+        ja: ['自動車', 'チェックリスト', '基準', '保険料 40000', '非給付 120万', '全リセット'],
+        zh: ['车险', '清单', '标准', '保费 40000', '自费 120万', '全部重置']
+      }
+    },
+    'subscription-leak-guard': {
+      mount: '#main', copy: ['#btnCopy', '#btnCopySave'],
+      search: { input: '#subSearch', btn: null },
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      syn: [
+        { w: ['내구독', '구독목록', '누수진단', '구독진단', 'mysubs', 'subscriptions', 'diag', 'サブスク一覧', '契約中', '我的订阅', '订阅清单'], sel: '.tab[data-tab="diag"]' },
+        { w: ['절약', '로테이션', '돌려보기', '절약시뮬', '시뮬레이터', 'save', 'rotation', 'savings', 'simulator', '節約', 'ローテーション', '节省', '轮换'], sel: '.tab[data-tab="save"]' },
+        { w: ['해지', '해지방어', '체크리스트', '캘린더', 'cancel', 'cancellation', 'checklist', 'calendar', '解約', '取消', '退订'], sel: '.tab[data-tab="cancel"]' },
+        { w: ['기준', '안내', '공식링크', 'guide', 'basis', 'reference', '基準', '指南', '基准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['절약', '해지', '기준', '넷플릭스 검색', '구독 추가', '전체 초기화'],
+        en: ['save', 'cancel', 'reference', 'search netflix', 'add subscription', 'reset all'],
+        ja: ['節約', '解約', '基準', 'Netflix 検索', 'サブスク追加', '全リセット'],
+        zh: ['节省', '退订', '基准', '搜索 netflix', '添加订阅', '全部重置']
+      }
+    },
+    'policy-2027-checkmap': {
+      mount: '#main', primary: ['#btnCalc'], copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['실손보험료', '실손', '보험료', 'silson', 'healthpremium', '医療保険料', '実損保険料', '实损保费'], sel: '#f_sil' },
+        { w: ['대중교통비', '교통비', '대중교통', 'transit', 'transport', '公共交通', '交通费'], sel: '#f_transit' },
+        { w: ['온누리상품권', '온누리', 'onnuri', 'オンヌリ', 'Onnuri'], sel: '#f_onnuri' },
+        { w: ['월세', 'rent', '家賃', '房租'], sel: '#f_rent' },
+        { w: ['월소득', '소득', '월급', 'income', 'salary', 'monthlypay', '月収', '収入', '月收入', '收入'], sel: '#f_income' }
+      ],
+      syn: [
+        { w: ['진단', '내상황', '체크맵', 'diag', 'mycheck', 'mych', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['도구', '연결도구', 'tools', 'tool', 'ツール', '工具'], sel: '.tab[data-tab="tools"]' },
+        { w: ['일정', '체크리스트', 'plan', 'dates', 'checklist', '日程', '清单'], sel: '.tab[data-tab="plan"]' },
+        { w: ['기준', '공식', 'guide', 'official', '基準', '公式', '基准', '官方'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['도구', '일정', '기준', '월소득 3000000', '월세 600000', '대중교통비 1500000', '전체 초기화'],
+        en: ['tools', 'dates', 'reference', 'income 3000000', 'rent 600000', 'transit 1500000', 'reset all'],
+        ja: ['ツール', '日程', '基準', '月収 3000000', '家賃 600000', '公共交通 1500000', '全リセット'],
+        zh: ['工具', '日程', '基准', '月收入 3000000', '房租 600000', '公共交通 1500000', '全部重置']
       }
     },
     'used-trade-guard': {
