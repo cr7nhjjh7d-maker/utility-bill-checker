@@ -629,6 +629,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
   word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
 
+/* ── 기준일 경과 경고 배지 — 30일 amber · 60일 이상 red (2026-12-26, 안전 기능 1) ── */
+.asofage { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--warn);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+.asofage.alert { border-left-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.asofage[hidden] { display: none; }
+html:lang(ja) .asofage, html:lang(zh) .asofage { word-break: normal; }
+
+/* ── 공식 기관 직행 버튼 (2026-12-26, 안전 기능 3) ── */
+.offcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 12px 12px; margin-bottom: 12px; }
+.offgrid { display: flex; flex-direction: column; gap: 8px; }
+.offgrid a.offlink { width: 100%; min-height: 48px; text-decoration: none; justify-content: flex-start; text-align: left; }
+.offgrid a.offlink span:last-child { margin-left: auto; color: var(--accent); font-size: 15px; flex: 0 0 auto; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -1058,6 +1073,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <div class="hero-total" id="preview">
         <p class="ht-label" data-i18n="diag.previewLabel"></p>
         <p class="refwarn" data-i18n="res.refWarn"></p>
+        <p class="asofage" data-asof-age hidden></p>
         <div class="prev-grid three">
           <div class="prev-box" id="prevOverallBox">
             <span data-i18n="diag.prevOverallLabel"></span>
@@ -1339,6 +1355,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <section class="sumcard" id="summaryCard">
           <h3 class="h3" data-i18n="res.itemsTitle"></h3>
           <p class="refwarn" data-i18n="res.refWarn"></p>
+          <p class="asofage" data-asof-age hidden></p>
           <div class="items" id="sumRows"></div>
           <p class="hint" data-i18n="res.itemsNote"></p>
         </section>
@@ -1381,6 +1398,15 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
             <div class="fav-hd"><b data-i18n="res.favTitle"></b></div>
             <p class="hint" id="favEmpty" data-i18n="res.favEmpty"></p>
             <div id="favList" class="fav-list"></div>
+          </div>
+        </section>
+
+        <section class="offcard" id="offCard">
+          <h3 class="h3" data-i18n="res.goOfficialTitle"></h3>
+          <p class="hint" data-i18n="res.goOfficialHint"></p>
+          <div class="offgrid">
+            <a class="btn ghost offlink" href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00101.jsp" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goKepco"></span><span aria-hidden="true">↗</span></a>
+            <a class="btn ghost offlink" href="https://www.k-apt.go.kr/" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goKapt"></span><span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
@@ -1436,6 +1462,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <section class="sumcard" id="simCard">
         <h3 class="h3" data-i18n="save.resTitle"></h3>
         <p class="refwarn" data-i18n="res.refWarn"></p>
+        <p class="asofage" data-asof-age hidden></p>
         <div class="rows" id="saveRows"></div>
         <button type="button" class="btn ghost wide" id="btnCopySave"><span aria-hidden="true">📋</span><span data-i18n="save.copy"></span></button>
         <p class="hint" data-i18n="save.note"></p>
@@ -1558,6 +1585,10 @@ I18N.ko = {
   "sub": "전기 · 가스 · 수도 · 난방 · 관리비 1분 진단",
   "navAria": "화면",
   "closeLabel": "닫기",
+  "asOfAge": {
+    "warn": "기준일로부터 {n}일 경과 — 최신 기준 확인 권장",
+    "alert": "기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요"
+  },
   "tab": {
     "diag": "진단",
     "save": "절약",
@@ -1697,6 +1728,10 @@ I18N.ko = {
     "btnCalcHint": "결과는 아래에 바로 이어져요. 위쪽 요약 카드만 봐도 핵심은 확인돼요."
   },
   "res": {
+    "goOfficialTitle": "공식 기관에서 직접 확인",
+    "goOfficialHint": "버튼을 누르면 공식 기관 페이지가 열려요. 실제 요금·청구액은 공식 안내가 기준이에요.",
+    "goKepco": "한전 전기요금표 확인",
+    "goKapt": "K-apt 관리비 공개 확인",
     "kicker": "RESULT · CHECK SUMMARY",
     "h1": "항목별 진단과 먼저 볼 것",
     "itemsTitle": "항목별 진단",
@@ -2009,6 +2044,10 @@ I18N.en = {
   "sub": "Power · gas · water · heating · maintenance check",
   "navAria": "Screens",
   "closeLabel": "Close",
+  "asOfAge": {
+    "warn": "{n} days since the basis date — check for updated figures",
+    "alert": "{n} days since the basis date — rules may have changed; check the official site"
+  },
   "tab": {
     "diag": "Check",
     "save": "Save",
@@ -2148,6 +2187,10 @@ I18N.en = {
     "btnCalcHint": "The result continues just below. The summary card up top already shows the key points."
   },
   "res": {
+    "goOfficialTitle": "Check directly at the official site",
+    "goOfficialHint": "Opens the official page. Actual charges follow the official notice.",
+    "goKepco": "KEPCO electricity rate table",
+    "goKapt": "K-apt maintenance fees",
     "kicker": "RESULT · CHECK SUMMARY",
     "h1": "Item-by-item diagnosis and what to check first",
     "itemsTitle": "Item-by-item diagnosis",
@@ -2460,6 +2503,10 @@ I18N.ja = {
   "sub": "電気・ガス・水道・暖房・管理費を1分診断",
   "navAria": "画面",
   "closeLabel": "閉じる",
+  "asOfAge": {
+    "warn": "基準日から{n}日経過 — 最新の基準をご確認ください",
+    "alert": "基準日から{n}日経過 — 制度変更の可能性が高いため、公式サイトで必ず確認してください"
+  },
   "tab": {
     "diag": "診断",
     "save": "節約",
@@ -2599,6 +2646,10 @@ I18N.ja = {
     "btnCalcHint": "結果はすぐ下に続きます。上のサマリーカードだけでも要点は確認できます。"
   },
   "res": {
+    "goOfficialTitle": "公式サイトで直接確認",
+    "goOfficialHint": "ボタンを押すと公式ページが開きます。実際の料金・請求額は公式案内が基準です。",
+    "goKepco": "韓国電力 電気料金表",
+    "goKapt": "K-apt 管理費公開",
     "kicker": "結果 · 診断サマリー",
     "h1": "項目別の診断と先に見るべきこと",
     "itemsTitle": "項目別の診断",
@@ -2911,6 +2962,10 @@ I18N.zh = {
   "sub": "电·燃气·水·采暖·物业费1分钟诊断",
   "navAria": "页面",
   "closeLabel": "关闭",
+  "asOfAge": {
+    "warn": "距基准日已过 {n} 天 — 建议确认最新标准",
+    "alert": "距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认"
+  },
   "tab": {
     "diag": "诊断",
     "save": "节省",
@@ -3050,6 +3105,10 @@ I18N.zh = {
     "btnCalcHint": "结果就在下方。只看上方摘要卡片也能掌握要点。"
   },
   "res": {
+    "goOfficialTitle": "前往官方机构直接确认",
+    "goOfficialHint": "点击后打开官方页面。实际费用以官方说明为准。",
+    "goKepco": "韩国电力 电费表",
+    "goKapt": "K-apt 物业费公开",
     "kicker": "结果 · 诊断摘要",
     "h1": "逐项诊断与优先查看项",
     "itemsTitle": "逐项诊断",
@@ -3625,6 +3684,18 @@ var UTIL_ENGINE = (function () {
   function floor10(n) { return Math.floor((Number(n) || 0) / 10) * 10; }
   function pctStr(x) { return String(Math.round((Number(x) || 0) * 100)); }
 
+  /* 안전 기능 1: 기준일(asOf) 경과 배지 — 30일 이상 warn, 60일 이상 alert, 30일 미만 ok */
+  function asOfAge(asOf, now) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(asOf || ''));
+    if (!m) return { days: 0, level: 'ok' };
+    var base = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var n = (now && typeof now.getFullYear === 'function') ? now : new Date();
+    var today = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+    var days = Math.floor((today - base) / 86400000);
+    if (!(days > 0)) days = 0;
+    return { days: days, level: days >= 60 ? 'alert' : (days >= 30 ? 'warn' : 'ok') };
+  }
+
   /* 입력 정리: 알 수 없는 값·범위 밖 값은 기본값/경계로 바꾼다. */
   function normalize(input) {
     input = isObj(input) ? input : {};
@@ -4098,6 +4169,7 @@ var UTIL_ENGINE = (function () {
     baseline: baseline,
     cashbackRate: cashbackRate,
     statusOf: statusOf,
+    asOfAge: asOfAge,
     _clamp: clamp,
     _r1: r1
   };
@@ -4373,6 +4445,31 @@ var UTIL_ENGINE = (function () {
     } catch (e) { return false; }
   }
 
+  /* ── 기준일 경과 배지 (안전 기능 1) · 공식 직행 버튼 새 탭(안전 기능 3) ── */
+  function renderAsOfAge() {
+    var nodes = D.querySelectorAll('.asofage');
+    if (!nodes.length) return;
+    var info = E.asOfAge(DATA.ASOF, new Date());
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (info.level === 'ok') {
+        el.hidden = true; el.textContent = ''; el.className = 'asofage';
+        el.removeAttribute('data-level'); el.removeAttribute('data-days');
+        continue;
+      }
+      el.hidden = false;
+      el.className = 'asofage ' + info.level;
+      el.setAttribute('data-level', info.level);
+      el.setAttribute('data-days', String(info.days));
+      el.textContent = T('asOfAge.' + info.level, { n: info.days });
+    }
+  }
+  function enhanceOfficialLinks() {
+    if (W.__UBC_MINI) return;
+    var links = D.querySelectorAll('a.offlink');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('target', '_blank');
+  }
+
   /* ── 정적 문구 ── */
   function applyStatic() {
     var nodes = D.querySelectorAll('[data-i18n]');
@@ -4392,6 +4489,7 @@ var UTIL_ENGINE = (function () {
     updateVisibility();
     renderChecklist();
     renderGuide();
+    renderAsOfAge();
   }
 
   function setLang(lang) {
@@ -5197,6 +5295,7 @@ var UTIL_ENGINE = (function () {
     loadAll();
     D.documentElement.lang = state.lang;
     D.documentElement.setAttribute('data-theme', state.theme);
+    enhanceOfficialLinks();
     applyStatic();
     syncInputsToDOM();
     bind();
